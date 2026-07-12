@@ -3,7 +3,7 @@
   "displayName": "VSCode Develop Tools",
   "description": "Eval .code.js selections and inject inputs into a Chrome debugging target.",
   "icon": "assets/icon.png",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "Lenik",
   "repository": {
     "type": "git",
@@ -17,9 +17,7 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onCommand:vsxdt.evalSelection",
-    "onCommand:vsxdt.showInputInjectDialog",
-    "onCommand:vsxdt.toggleProxies"
+    "onStartupFinished"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -35,6 +33,10 @@
       {
         "command": "vsxdt.toggleProxies",
         "title": "DevTools: Cycle Proxy"
+      },
+      {
+        "command": "vsxdt.manageProxies",
+        "title": "DevTools: Manage Proxy List"
       }
     ],
     "keybindings": [
@@ -76,13 +78,19 @@
           "default": 20000,
           "description": "Maximum formatted eval result length."
         },
+        "vsxdt.includeSystemProxy": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, DevTools: Cycle Proxy includes system proxy (black ring) after no proxy. When disabled, cycle is: each listed proxy, then no proxy, then repeat."
+        },
         "vsxdt.proxyList": {
-          "type": "array",
-          "items": {
-            "type": "string"
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "description": "Hex color for the status-bar ring (e.g. #4caf50)."
           },
-          "default": [],
-          "description": "Proxy URLs used by DevTools: Cycle Proxy (vsxdt.toggleProxies) applies each entry to VS Code \"http.proxy\" in order, then clears it once after the last entry, then repeats."
+          "default": {},
+          "markdownDescription": "Proxy map for **DevTools: Cycle Proxy**. Click **Add Item**: **Item** = address, **Value** = hex color. Empty colors are auto-filled with a random hue (fixed saturation/brightness). Richer UI: [DevTools: Manage Proxy List](command:vsxdt.manageProxies)."
         }
       }
     }
