@@ -131,3 +131,5 @@ stamp-po
 stats/
 target/
 v-store
+pnpm-lock.yaml
+
