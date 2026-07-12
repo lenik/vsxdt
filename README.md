@@ -6,13 +6,16 @@
 
 > **`vsxdt.toggleProxies`** · **DevTools: Cycle Proxy** · **`Alt+Shift+P`**
 >
-> Cycles VS Code global `http.proxy`: each URL in `vsxdt.proxyList` in order, then no proxy, then repeats—useful for rotating HTTP(S) proxies without opening Settings.
+> Cycles VS Code global proxy settings: each entry in `vsxdt.proxyList`, then no proxy, then system proxy, then repeats—useful for rotating HTTP(S) proxies without opening Settings.
 
-1. Open **Settings** and fill **vsxdt** → **Proxy List** (`vsxdt.proxyList`) with one entry per URL, e.g. `http://127.0.0.1:8080`.
+1. Open **Settings → vsxdt → Proxy List**, click **Add Item**: **Item** = proxy address, **Value** = hex color (e.g. `#4caf50`). Or run **DevTools: Manage Proxy List**.
 2. Run **DevTools: Cycle Proxy** from the Command Palette, or press `Alt+Shift+P` if not bound elsewhere.
-3. The status bar (~5 seconds) shows the proxy just applied or `(no proxy)` when the cycle clears it.
+3. A permanent status-bar ring (SwitchyOmega-style) shows the active mode:
+   - **Colored ring** — that proxy is in use (`http.proxy` set; color from the entry or a default)
+   - **Gray ring** — no proxy (`http.proxySupport` off)
+   - **Black ring** — system proxy (empty `http.proxy`, `http.proxySupport` override); included in the cycle only when **Include system proxy** is enabled
 
-If `vsxdt.proxyList` is empty, the command reminds you to add entries.
+If `vsxdt.proxyList` is empty, the cycle command offers to open the manager. Click the status-bar item to cycle.
 
 ## Demo
 
@@ -21,7 +24,9 @@ If `vsxdt.proxyList` is empty, the command reminds you to add entries.
 ## Features
 
 - **Cycle Proxy** (`vsxdt.toggleProxies`):
-  - Rotates global `http.proxy` through `vsxdt.proxyList`, then clears it; see [Cycle Proxy](#cycle-proxy) above.
+  - Rotates through `vsxdt.proxyList`, no proxy, and system proxy; permanent colored status-bar ring; see [Cycle Proxy](#cycle-proxy) above.
+- **Manage Proxy List** (`vsxdt.manageProxies`):
+  - Webview GUI to add/edit/remove/reorder proxies with a color picker (Settings UI cannot do this natively).
 - **Eval Selection** (`vsxdt.evalSelection`):
   - Runs selected JavaScript from a `.code.js` editor using Node `vm`.
   - Appends the result directly after the selection as quoted output.
@@ -45,7 +50,8 @@ google-chrome --remote-debugging-port=9222
 - `vsxdt.chromePort` (default: `9222`)
 - `vsxdt.targetUrlIncludes` (default: empty)
 - `vsxdt.maxResultLength` (default: `20000`)
-- `vsxdt.proxyList` (default: `[]`): proxy URLs rotated by **DevTools: Cycle Proxy** (sets global `http.proxy`; add at least one entry to use).
+- `vsxdt.proxyList` (default: `{}`): address → hex color map (Settings shows Item/Value + Add Item).
+- `vsxdt.includeSystemProxy` (default: `false`): include system proxy in the cycle after no proxy.
 
 ## Development
 

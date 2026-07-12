@@ -6,13 +6,16 @@
 
 > **代理轮换** · **`vsxdt.toggleProxies`** · **DevTools: Cycle Proxy** · **`Alt+Shift+P`**
 >
-> 循环切换 VS Code 全局 `http.proxy`：按 `vsxdt.proxyList` 中顺序使用每个代理 URL，再清空代理，周而复始—便于轮换 HTTP(S) 代理而无需反复打开设置。
+> 循环切换 VS Code 全局代理：按 `vsxdt.proxyList` 中每项、再到无代理、再到系统代理，周而复始—便于轮换 HTTP(S) 代理而无需反复打开设置。
 
-1. 在 **设置** 中为 **vsxdt** → **Proxy List**（`vsxdt.proxyList`）填写代理地址，每项一行，例如：`http://127.0.0.1:8080`。
+1. 在 **设置 → vsxdt → Proxy List** 点 **Add Item**：**Item** = 代理地址，**Value** = 十六进制颜色（如 `#4caf50`）。或用 **DevTools: Manage Proxy List**。
 2. 执行 **DevTools: Cycle Proxy**，或按 `Alt+Shift+P`（若无键位冲突）。
-3. 状态栏约 5 秒显示刚生效的代理，或本轮清空代理时的 `(no proxy)`。
+3. 状态栏常驻彩色圆环指示当前模式（类似 SwitchyOmega）：
+   - **彩色圆环** — 正在使用该代理（`http.proxy` 已设置；颜色取自条目或默认色）
+   - **灰色圆环** — 无代理（`http.proxySupport` 为 off）
+   - **黑色圆环** — 系统代理（清空 `http.proxy`，`http.proxySupport` 为 override）；仅在勾选 **Include system proxy** 时参与轮换
 
-若 `vsxdt.proxyList` 为空，命令会提示先到设置中填写列表。
+若 `vsxdt.proxyList` 为空，轮换命令会提示打开管理界面。点击状态栏项亦可轮换。
 
 ## 演示
 
@@ -21,7 +24,9 @@
 ## 功能
 
 - **Cycle Proxy**（`vsxdt.toggleProxies`）：
-  - 轮换全局 `http.proxy` 与 `vsxdt.proxyList`；详见上文 [Cycle Proxy](#cycle-proxy)。
+  - 轮换 `vsxdt.proxyList`、无代理与系统代理；状态栏常驻彩色圆环；详见上文 [Cycle Proxy](#cycle-proxy)。
+- **Manage Proxy List**（`vsxdt.manageProxies`）：
+  - 带取色器的 Webview，用于增删改/排序代理（VS Code 设置页本身做不到）。
 - **Eval Selection**（`vsxdt.evalSelection`）：
   - 在 `.code.js` 编辑器中执行已选中的 JavaScript（基于 Node `vm`）。
   - 将执行结果以引用块形式追加到选区后方。
@@ -45,7 +50,8 @@ google-chrome --remote-debugging-port=9222
 - `vsxdt.chromePort`（默认：`9222`）
 - `vsxdt.targetUrlIncludes`（默认：空字符串）
 - `vsxdt.maxResultLength`（默认：`20000`）
-- `vsxdt.proxyList`（默认：`[]`）：由 **DevTools: Cycle Proxy** 轮换的代理 URL（写入全局 `http.proxy`；至少需要一项）。
+- `vsxdt.proxyList`（默认：`{}`）：地址 → 颜色 的映射（设置页为 Item/Value + Add Item）。
+- `vsxdt.includeSystemProxy`（默认：`false`）：轮换时在无代理之后是否包含系统代理。
 
 ## 开发
 

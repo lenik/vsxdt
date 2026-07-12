@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.1.0 — 2026-07-12
+
+### Proxy cycling & status bar
+
+- Permanent status-bar ring indicator (SwitchyOmega-style): colored ring for active proxy, gray for no proxy, black for system proxy.
+- Click the status-bar item or `Alt+Shift+P` to cycle proxies.
+- Optional **Include system proxy** setting (`vsxdt.includeSystemProxy`): cycle order is each listed proxy → no proxy → system proxy (when enabled).
+
+### Proxy list configuration
+
+- `vsxdt.proxyList` is an address → hex color map; editable in Settings via **Add Item** (Item = address, Value = color).
+- Empty colors are auto-filled with a random hue at fixed saturation/brightness.
+- **DevTools: Manage Proxy List** webview for add/edit/remove/reorder with a color picker.
+- Migrates legacy proxy list shapes (string lines, `{ url, color }` arrays) into the map format.
+
+### Other
+
+- Extension activates on startup so the proxy status bar is always available.
+- README (en/zh) updated for the new proxy workflow.
+
+---
+
 > **Generated:** `2026-04-29 06:32 UTC`
 >
 > **Recipe:** `make changelog` · generator: [`scripts/log2md`](scripts/log2md).
@@ -19,12 +41,18 @@
 
 ## Contents
 
+- [July 2026](#july-2026)
 - [April 2026](#april-2026)
 
 ---
 
 ## History
 
+### July 2026
+
+**v1.1.0** — Proxy status-bar ring, Settings map editor, Manage Proxy List GUI, optional system proxy in cycle, random default colors.
+
+---
 
 ### April 2026
 
@@ -71,5 +99,5 @@
 
 ---
 
-> **Newest in this log:** `88ea3bae1059` — Change demo video to a link
+> **Newest in this log:** v1.1.0 — Proxy status-bar ring and proxy list management (2026-07-12)
 
