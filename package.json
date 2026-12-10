@@ -100,14 +100,16 @@
     "compile": "tsc -p ./",
     "bundle": "node esbuild.js",
     "watch": "node esbuild.js --watch",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies",
+    "trusted-publish:vscode": "node scripts/configure-vscode-trusted-publish.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",
     "@types/vscode": "^1.95.0",
-    "@vscode/vsce": "^3.8.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.27.3",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "ovsx": "^1.5.0"
   },
   "dependencies": {
     "chrome-remote-interface": "^0.33.3"
